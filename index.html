@@ -1,0 +1,94 @@
+<!DOCTYPE html> <!-- Dichiara al browser che questo è un documento HTML5 -->
+<html lang="it"> <!-- Tag radice che racchiude tutto il documento e definisce la lingua italiana -->
+<head> <!-- Contiene i metadati, ovvero le informazioni invisibili all'utente ma utili al browser -->
+  <meta charset="UTF-8"> <!-- Imposta la codifica dei caratteri standard UTF-8 (supporta lettere accentate e simboli) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Rende la pagina responsive sui dispositivi mobili -->
+  <title>Gusto & Passione - Le Mie Ricette</title> <!-- Definisce il titolo della pagina visibile sulla scheda del browser -->
+  
+  <link rel="stylesheet" href="style.css"> <!-- Collega il foglio di stile CSS esterno a questo documento HTML -->
+</head> <!-- Chiusura dell'intestazione invisibile -->
+<body> <!-- Inizio del corpo della pagina, contiene tutto ciò che sarà visibile a schermo -->
+
+  <header> <!-- Tag semantico che definisce la testata o intestazione principale del sito -->
+    <h1>Gusto & Passione</h1> <!-- Titolo principale di livello 1, il più importante della pagina -->
+    
+    <nav> <!-- Tag semantico per la sezione che contiene i link di navigazione della pagina -->
+      <ul> <!-- Inizio di una lista non ordinata (puntata) per la barra dei menu -->
+        <li><a href="#">Home</a></li> <!-- Elemento di lista contenente un link che rimanda alla pagina principale -->
+        <li><a href="#">Antipasti</a></li> <!-- Elemento di lista con link alla sezione Antipasti -->
+        <li><a href="#">Primi</a></li> <!-- Elemento di lista con link alla sezione Primi -->
+        <li><a href="#">Dolci</a></li> <!-- Elemento di lista con link alla sezione Dolci -->
+      </ul> <!-- Chiusura della lista non ordinata del menu -->
+
+      <form action="#" method="get"> <!-- Modulo per l'invio dati; con method="get" passa i dati nell'URL per cercare -->
+        <input type="search" name="query" placeholder="Cerca una ricetta..."> <!-- Campo di testo specifico per le ricerche con testo di suggerimento -->
+        <button type="submit">Cerca</button> <!-- Pulsante che invia i dati inseriti nel form -->
+      </form> <!-- Chiusura del modulo di ricerca -->
+    </nav> <!-- Chiusura della barra di navigazione -->
+  </header> <!-- Chiusura dell'header -->
+
+  <main> <!-- Tag semantico per l'area di contenuto principale e unico della pagina -->
+    
+    <article> <!-- Tag semantico che racchiude un contenuto autonomo e indipendente (la scheda ricetta) -->
+      <h2>Pasta alla Carbonara Tradizionale</h2> <!-- Titolo di livello 2 per il nome della ricetta -->
+      
+      <a href="https://via.placeholder.com/600x400" target="_blank" title="Clicca per ingrandire la foto"> <!-- Link esterno che apre l'immagine in una nuova scheda grazie a target="_blank" -->
+        <img src="https://www.fattiperteitaliani.it/wp-content/uploads/2023/03/Ricetta-della-carbonara-originale-scaled.jpeg" alt="Piatto di Pasta alla Carbonara"> <!-- Inserisce l'immagine; alt fornisce la descrizione se l'immagine non si carica -->
+      </a> <!-- Chiusura del link dell'immagine -->
+
+      <section> <!-- Sottosezione interna all'articolo riservata agli ingredienti -->
+        <h3>Ingredienti (per 4 persone)</h3> <!-- Titolo di livello 3 per la sotto-sezione ingredienti -->
+        <ul> <!-- Lista non ordinata (con i pallini) perfetta per un elenco di ingredienti -->
+          <li>320g di spaghetti</li> <!-- Singolo ingrediente della lista -->
+          <li>150g di guanciale</li> <!-- Singolo ingrediente della lista -->
+          <li>4 tuorli d'uovo freschi</li> <!-- Singolo ingrediente della lista -->
+          <li>50g di Pecorino Romano DOP</li> <!-- Singolo ingrediente della lista -->
+          <li>Pepe nero macinato al momento</li> <!-- Singolo ingrediente della lista -->
+        </ul> <!-- Chiusura della lista degli ingredienti -->
+      </section> <!-- Chiusura della sezione ingredienti -->
+
+      <section> <!-- Sottosezione interna all'articolo riservata al procedimento -->
+        <h3>Procedimento</h3> <!-- Titolo di livello 3 per i passaggi della ricetta -->
+        <ol> <!-- Lista ordinata (numerata: 1, 2, 3...) usata per i passaggi in sequenza -->
+          <li>Tagliare il guanciale a listarelle e rosolarlo in padella senza olio finché non diventa croccante.</li> <!-- Primo passaggio sequenziale -->
+          <li>In una ciotola, mescolare i tuorli d'uovo con il Pecorino e una generosa spolverata di pepe nero.</li> <!-- Secondo passaggio sequenziale -->
+          <li>Cuocere gli spaghetti in abbondante acqua salata e scolarli al dente.</li> <!-- Terzo passaggio sequenziale -->
+          <li>Mantecare la pasta a fuoco spento con il grasso del guanciale e la crema di uova e formaggio.</li> <!-- Quarto passaggio sequenziale -->
+        </ol> <!-- Chiusura della lista ordinata numerata -->
+      </section> <!-- Chiusura della sezione procedimento -->
+
+      <section> <!-- Sottosezione interna all'articolo per il glossario dei termini culinari -->
+        <h3>Glossario dello Chef</h3> <!-- Titolo di livello 3 per i termini tecnici -->
+        <dl> <!-- Inizio della Definition List (lista di definizioni) -->
+          <dt>Mantecare</dt> <!-- Definition Term: il termine tecnico da definire -->
+          <dd>Lavorare un composto a caldo o a freddo per renderlo cremoso ed omogeneo.</dd> <!-- Definition Description: la spiegazione del termine -->
+          
+          <dt>Al dente</dt> <!-- Secondo termine tecnico da definire -->
+          <dd>Cottura della pasta che mantiene una leggera resistenza sotto i denti.</dd> <!-- Spiegazione del secondo termine -->
+        </dl> <!-- Chiusura della lista di definizioni -->
+      </section> <!-- Chiusura della sezione glossario -->
+    </article> <!-- Chiusura del contenuto principale dell'articolo -->
+
+    <aside> <!-- Tag semantico per i contenuti correlati o secondari (colonna laterale) -->
+      <h3>La Ricetta del Mese</h3> <!-- Titolo per il blocco secondario -->
+      <p>Prova il nostro Tiramisù classico con mascarpone e savoiardi!</p> <!-- Paragrafo di testo descrittivo dell'aside -->
+
+      <hr> <!-- Riga orizzontale usata per separare visivamente i contenuti -->
+
+      <h3>Newsletter</h3> <!-- Titolo per il modulo newsletter -->
+      <form action="#" method="post"> <!-- Modulo per l'invio di dati riservati; method="post" nasconde i dati dall'URL per sicurezza -->
+        <p>Ricevi le nuove ricette ogni settimana:</p> <!-- Paragrafo informativo sopra i campi del form -->
+        <input type="text" name="nome" placeholder="Il tuo nome"> <!-- Campo di testo standard per inserire il nome -->
+        <input type="password" name="pass" placeholder="Crea una password"> <!-- Campo password che nasconde i caratteri digitati per privacy -->
+        <button type="submit">Iscriviti</button> <!-- Pulsante di invio del modulo newsletter -->
+      </form> <!-- Chiusura del form della newsletter -->
+    </aside> <!-- Chiusura della barra laterale -->
+
+  </main> <!-- Chiusura dell'area di contenuto principale -->
+
+  <footer> <!-- Tag semantico per il piè di pagina (contiene informazioni sul copyright o contatti) -->
+    <p>&copy; 2026 Gusto & Passione - Ricette di Cucina. Tutti i diritti riservati.</p> <!-- Paragrafo contenente il simbolo del copyright e l'anno -->
+  </footer> <!-- Chiusura del piè di pagina -->
+
+</body> <!-- Chiusura del corpo del documento -->
+</html> <!-- Chiusura dell'elemento radice HTML -->

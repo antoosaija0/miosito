@@ -1,0 +1,213 @@
+/* Azzeriamo margini e padding di default per tutti gli elementi */
+* {
+  margin: 0; /*Azzera il padding esterno */
+  padding: 0; /* Azzera il padding interno predefinito di tutti gli elementi */
+  box-sizing: border-box; /* Include padding e border nella larghezza totale dell'elemento */
+}
+
+/* Impostiamo la dimensione base del font nell'elemento radice (HTML)
+   10px facilita i calcoli con l'unità di misura relativa rem (es. 1.6rem = 16px) */
+html {
+  font-size: 10px; /* Imposta la dimensione base del testo a 10px*/ 
+  font-family: Arial, sans-serif; /* Tipo di carattere del testo*/ 
+  background-color: #f4f4f9; /* Colore di sfondo generale della pagina */
+  color: #333; /* Colore del testo impostato ad un grigio scruro leggibile */ 
+}
+
+/* Limitiamo la larghezza del body al 70% e lo centriamo nella pagina con margin: auto */
+body { /*Corpo del documento */
+  width: 70%; /*Limita la larghezza dello schermo al 70%*/
+  margin: 0 auto; /*Centra orizzontalmente il body nella pagina*/
+  background-color: #ffffff;/*imposta come colore dello sfondo principale il bianco*/
+  border: 0.1rem solid #ddd;/*aggiunge bordo sottile grigio chiaro attorno al sito*/
+}
+
+
+/* =========================================================
+   2. INTESTAZIONE (<header>) E NAVIGAZIONE (<nav>)
+   ========================================================= */
+
+header { /*Testata del sito*/
+  background-color: #e67e22; /* colore di sfondo arancione a tema cucina */
+  padding: 2rem; /*questo tag va ad aggiungere uno spazio interno di 20px tutto intorno al header*/
+}
+
+/* Il titolo grande H1 visibile in pagina  */
+header h1 {
+  font-size: 3.5rem; /* 3.5 corrisponde a 35px, va a impostare il titolo 3.5 volte piu grande del testo normale*/
+  color: #ffffff; /*Colore del titolo impostato su bianco*/
+  text-align: center; /* Allinea il testo del titolo al centro */
+  margin-bottom: 1.5rem; /*spazio vuoto esterno sotto al titolo */
+  text-shadow: 0.2rem 0.2rem 0.4rem rgba(0, 0, 0, 0.3); /* Ombra sfumata scura nel titolo del testo */
+}
+
+/* LAYOUT FLEXBOX NELLA BARRA DI NAVIGAZIONE
+   Il contenitore <nav> distribuisce lo spazio tra la lista di link e il form, non sarebbe altro che la barra di navigazione */
+nav {
+  display: flex; /* si usa il layout Flexbox per disporre gli elementi figli in orizzontale*/
+  background-color: #d35400; /*impostato sfondo arancione piu scuro per la barra di navigazione */
+  padding: 1rem; /*questo tag va ad aggiungere uno spazio interno di 10px dentro la barra*/
+  align-items: center;  /*Allinea verticalmente al centro gli elementi interni (lista e form*/
+}
+
+/* Selettore discendente: applica le regole alla lista <ul> dentro il <nav> */
+nav ul {
+  list-style-type: none; /* Rimuove i pallini, elenchi puntati di default della lista */
+  display: flex;        /* Dispone i tag <li> in orizzontale anziché in verticale */
+  flex: 2;               /* Prende IL DOPPIO dello spazio rispetto al form di ricerca */
+}
+
+/* Rende cliccabili e migliori i link del menu */
+nav ul li a {
+  color: #ffffff; /*Imposta il colore bianco per i test dei link del menù*/
+  text-decoration: none; /* Rimuove la sottolineatura dai link */
+  font-size: 1.6rem; /*Imposta la dimensione del testo a 16px*/
+  padding: 0.5rem 1.5rem; /*Aggiunge spazio interno attorno alla scritta del link per renderlo cliccabile comodamente*/
+  display: block; /*Converte il link in elemento a blocco per gestire megli il padding*/
+}
+
+nav ul li a:hover { /*Pseudo-classe: hover: si attiva quando l'utente passa con il mouse sopra il link*/
+  background-color: #e67e22; /* Effetto cambio colore al passaggio del mouse */
+}
+
+/* Selettore per attributo: prende solo il form dentro <nav> */
+nav form {
+  flex: 1;        /* Prende 1 quota di spazio (la metà rispetto alla lista ul) */
+  display: flex;  /* Dispone input e bottone sulla stessa riga */
+}
+
+/* Selettore specifico per il campo di testo della ricerca */
+input[type="search"] {
+  flex: 1; /* Permette all'input di occupare tutto lo spazio disponibile nel form */
+  padding: 0.5rem 1rem;/*Aggiunge spazio interno per scrivere comodamente nel campo*/ 
+  font-size: 1.4rem; /*imposta la dimensione del testo scritto dall'utente a 14px*/
+  border: none;/*Rimuove i bordi predefiniti del browser del campo di ricerca*/
+}
+
+nav form button { /*Selenziona il bottone dentro il form della navigazione*/
+  padding: 0.5rem 1rem; /*Aggiunge spazio interno  attorno alla scritta "Cerca" del bottone*/
+  background-color: #2c3e50; /*Imposta il colore blu scuro come sfondo per il bottone*/
+  color: #ffffff; /*Imposta il colore bianco per  la scritta "Cerca"*/
+  border: none; /*Rimuove i bordi predefiniti del bottone*/
+  cursor: pointer; /*Cambia l'icona del cursore del mouse in una manina quando ci si passa sopra*/
+  font-size: 1.4rem; /*Imposta la dimensione del testo del bottone a 14px*/
+}
+
+
+/* =========================================================
+   3. CONTENUTO PRINCIPALE (<main>), ARTICOLO E ASIDE
+   ========================================================= */
+
+/* Impostiamo il <main> come contenitore flessibile (Flexbox) 
+   per affiancare l'articolo principale e la barra laterale */
+main {
+  display: flex; /*attiva il Flexbox per affiancare l'articolo principale e la barra laterale*/
+  padding: 2rem; /*Aggiunge uno spazio interno doìi 20px tutto intorno al contenuto principale*/
+}
+
+/* L'articolo prende la maggior parte dello spazio( scheda della ricetta*/
+article {
+  flex: 3;/*assegna all'articolo 3 quote  di spazio(occupa la partepiù grande a sinistra)*/
+  padding-right: 2rem; /*aggiunge uno spazio vuoto per separare sul lato destro l'articolo*/
+}
+
+article h2 { /*titolo h2 dentro l'articolo*/
+  font-size: 2.4rem; /* Imposta la dimensione del titolo della ricetta a 24px*/
+  color: #d35400; /* imposta il colore del titolo della ricetta ad un arancione scuro*/
+  margin-bottom: 1.5rem; /*aggiunge uno spazio vuoto  sotto al titolo della ricetta*/
+}
+
+/* Stile per le immagini contenute dentro i link */
+article a img {
+  width: 100%;           /* L'immagine si adatta alla larghezza dell'articolo */
+  max-width: 40rem;      /* Dimensione massima per evitare che l'immagine diventi troppo grande */
+  height: auto;          /*mantiene  proporzionate le proporzioni originali dell'altezza dell'immagine*/
+  border: 0.3rem solid #ddd; /* aggiunge cornice decorativa grigia attorno all'immagine*/
+  margin-bottom: 1.5rem; /*aggiunge  uno spazio vuoto sotto all'immagine*/
+}
+
+/* Sottosezioni dell'articolo (<section>) */
+section {
+  margin-bottom: 2rem; /* spazio di separazione tra una sezione e unaltra*/
+}
+section h3 { /*Titoli h3 dentro le sezioni*/
+  font-size: 1.8rem; /*imposta la dimensione dei titoli a 18px*/
+  color: #2c3e50; /*imposta il colore del testo su blu scuro*/
+  border-bottom: 0.2rem solid #e67e22; /*linea sottolineatura arancione decorativa sotto al titolo*/
+  padding-bottom: 0.5rem; /*aggiunge spazio tra il testo  del titolo e la linea sottostante */
+  margin-bottom: 1rem; /*aggiunge spazio vuoto sotto la linea decorativa*/
+}
+
+/* Stile delle liste nella ricetta */
+section ul, section ol { /*selettore multiplo con virgola: seleziona sia le liste puntate che numerate */
+  font-size: 1.5rem; /* imposta la dimnesione del testo degli elenchi a 15px*/
+  padding-left: 2.5rem; /*sposta il testo verso destra per fare spazio ai pallini o ai numeri della lista */
+  line-height: 1.6; /*aumenta l'altezza della riga per rendere gli elenchi più leggibili*/
+}
+/* Stile della Lista di Definizione (<dl>) */
+dl dt { /*selenziona i termini (dt) dentro le liste di definizione (dl) */
+  font-size: 1.6rem; /*imposta la dimensione del termine a 16px*/
+  font-weight: bold; /*imposta la dimensione del termine in grassetto*/
+  color: #d35400; /*imposta  il colore del termine arancione scuro*/
+  margin-top: 1rem; /*aggiunge uno spazio vuoto sopra ogni termine  del glossario*/
+}
+
+dl dd { /*seleziona la descrizione (dd) dentro le liste di defizione (dl)*/
+  font-size: 1.4rem; /*imposta la dimensione della spiegazione a 14px*/
+  margin-left: 1.5rem; /*sposta la descrizione a destra  rispetto al termine */
+  font-style: italic; /*rende il testo della spiegazione in corsivo*/
+
+}
+
+
+/* BARRA LATERALE (<aside>) */
+aside {
+  flex: 1; /* Prende una quota di spazio (1/3 rispetto all'articolo,  barra laterale a destra) */
+  background-color: #fcf3cf; /* Sfondo giallino chiaro per evidenziare */
+  padding: 1.5rem; /*aggiunge uno spazio interno di 15 px dentro l'aside*/
+  border: 0.1rem solid #f9e79f; /*aggiunge un bordo sottile color giallo scuro attorno all'aside*/
+}
+
+aside h3 { /*seleziona i titoli h3 dentro l'aside*/
+  font-size: 1.8rem; /*imposta la dimensione del titolo della barra laterale a 18px*/
+  color: #b9770e; /*imposta il colore del testo su un oro scuro*/
+  margin-bottom: 1rem; /*aggiunge spazio vuoto sotto al titolo dell'aside*/
+}
+
+aside p { /*seleziona i paragrafi dentro l'aside*/
+  font-size: 1.4rem; /*imposta la dimensione del testo dei paragrafi a 14px*/
+  line-height: 1.4; /*aumenta leggermente l'interlinea per una migliore lettura*/
+  margin-bottom: 1.5rem; /*aggiunge lo spazio vuoto sotto al parafìgrafo */
+}
+
+aside form input[type="text"], /* Selettore multiplo: seleziona i campi di testo normali... */
+aside form input[type="password"] { /* e i campi password all'interno del form della barra laterale */
+  width: 100%; /* Forza il campo a occupare tutta la larghezza disponibile dell'aside */
+  padding: 0.8rem; /* Aggiunge spazio interno per scrivere comodamente nei campi */
+  margin-bottom: 1rem; /* Aggiunge spazio vuoto sotto ogni campo di input */
+  font-size: 1.3rem; /* Imposta la dimensione del testo digitato a 13px */
+  border: 0.1rem solid #ccc; /* Aggiunge un bordo grigio chiaro attorno ai campi */
+}
+
+aside form button { /* Selettore discendente: seleziona il bottone d'invio nel form dell'aside */
+  width: 100%; /* Allarga il bottone fino a occupare tutta la larghezza dell'aside */
+  padding: 0.8rem; /* Aggiunge spazio interno verticale e orizzontale al bottone */
+  background-color: #e67e22; /* Imposta lo sfondo arancione per il bottone d'iscrizione */
+  color: #ffffff; /* Imposta il colore bianco per la scritta sul bottone */
+  border: none; /* Rimuove i bordi predefiniti dal bottone */
+  font-size: 1.4rem; /* Imposta la dimensione della scritta del bottone a 14px */
+  cursor: pointer; /* Trasforma il cursore del mouse in una manina sopra il bottone */
+}
+
+
+/* =========================================================
+   PIÈ DI PAGINA (FOOTER)
+   ========================================================= */
+
+footer { /* Seleziona il tag semantico <footer> (piè di pagina del sito) */
+  background-color: #2c3e50; /* Imposta uno sfondo blu scuro per il footer */
+  color: #ffffff; /* Imposta il colore bianco per il testo dei diritti d'autore */
+  text-align: center; /* Allinea il testo del copyright perfettamente al centro */
+  padding: 1.5rem; /* Aggiunge uno spazio interno di 15px dentro il footer */
+  font-size: 1.4rem; /* Imposta la dimensione del testo del footer a 14px */
+}
